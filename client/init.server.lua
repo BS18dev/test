@@ -28,6 +28,7 @@ local Enums = require(script.Enums)
 local Mario = require(script.Mario)
 local Types = require(script.Types)
 local Util = require(script.Util)
+local Camera = require(script.Camera)
 
 local Interaction = require(script.Game.Interaction)
 local PlatformDisplacement = require(script.Game.PlatformDisplacement)
@@ -714,6 +715,8 @@ local function update()
 			mario:CopyMarioStateToObject(marioObj)
 		end
 
+		Camera.Step(mario)
+
 		local gfxPosOffset = Util.ToRoblox(mario.GfxPos)
 		local gfxPos = Util.ToRoblox(mario.Position) + gfxPosOffset
 		local throwPos = Util.ToRoblox((mario.ThrowMatrix or CFrame.identity).Position)
@@ -738,6 +741,8 @@ local function update()
 		prevCameraOffset = goalCameraOffset
 		goalCameraOffset = thisGoalCamOffset
 	end
+
+	Camera.Render(subframe)
 
 	-- Auto reset logic (Optional)
 	-- Remove if you have your own solutions
@@ -995,7 +1000,11 @@ local function update()
 end
 
 onReset()
-reset.Event:Connect(onReset)
+Camera.Reset(mario)
+reset.Event:Connect(function()
+	onReset()
+	Camera.Reset(mario)
+end)
 shared.LocalMario = mario
 
 player.CharacterAdded:Connect(function()
