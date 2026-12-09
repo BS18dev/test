@@ -3,7 +3,7 @@
 -- Place this folder at client/Camera inside Nobonet's sm64-roblox project.
 
 local Players = game:GetService("Players")
-local Core = script.Parent
+local Core = script.Parent.Parent
 
 local player = Players.LocalPlayer
 assert(player, "SM64 Lakitu camera must run on the client")
